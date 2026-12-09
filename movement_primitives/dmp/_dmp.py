@@ -455,7 +455,7 @@ class DMP(WeightParametersMixin, DMPBase):
         if self.goal_scale:
             self.forcing_term.scaling = ((goal_y-start_y)/(self.demo_goal-self.demo_start))[:, np.newaxis]
             # Do not scale directions where start and goal are very close
-            self.forcing_term.scaling[np.union1d(np.where(np.abs(demo_scale)<0.01)[0], np.where(np.abs(exec_scale)<0.01)[0])] = 1
+            self.forcing_term.scaling[np.union1d(np.where(np.abs(demo_scale)<0.011)[0], np.where(np.abs(exec_scale)<0.011)[0])] = 1
         super().configure(start_y=start_y, goal_y=goal_y)
 
     execution_time_ = property(get_execution_time_, set_execution_time_)

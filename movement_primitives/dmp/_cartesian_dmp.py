@@ -279,7 +279,7 @@ class CartesianDMP(DMPBase):
         if self.goal_scale:
             self.forcing_term_pos.scaling = ((exec_scale_pos)/(demo_scale_pos))[:, np.newaxis]
             # Do not scale directions where start and goal are very close
-            self.forcing_term_pos.scaling[np.union1d(np.where(np.abs(demo_scale_pos)<0.01)[0], np.where(np.abs(exec_scale_pos)<0.01)[0])] = 1
+            self.forcing_term_pos.scaling[np.union1d(np.where(np.abs(demo_scale_pos)<0.011)[0], np.where(np.abs(exec_scale_pos)<0.011)[0])] = 1
         super().configure(start_y=start_y, goal_y=goal_y)
 
     execution_time_ = property(get_execution_time_, set_execution_time_)
