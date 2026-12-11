@@ -32,6 +32,8 @@ from ._coupling_terms import (
     obstacle_avoidance_acceleration_3d)
 from ._state_following_dmp import StateFollowingDMP
 from ._canonical_system import canonical_system_alpha, phase
+from ._vol_obst_coupling_terms import (
+    CouplingTermObstacleStatic, CouplingTermSum)
 
 
 __all__ = [
@@ -42,4 +44,4 @@ __all__ = [
     "CouplingTermPos3DToPos3D", "CouplingTermDualCartesianPose",
     "CouplingTermDualCartesianDistance", "CouplingTermDualCartesianTrajectory",
     "canonical_system_alpha", "phase", "obstacle_avoidance_acceleration_2d",
-    "obstacle_avoidance_acceleration_3d"]
+    "obstacle_avoidance_acceleration_3d", "CouplingTermObstacleStatic", "CouplingTermSum"]

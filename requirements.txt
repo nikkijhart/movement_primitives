@@ -9,3 +9,4 @@ gmr
 PyYAML
 numba
 pybullet
+git+https://github.com/mginesi/dmp_vol_obst.git@master
