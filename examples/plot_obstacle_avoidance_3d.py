@@ -24,7 +24,7 @@ radii = np.full(3,0.2)
 random_state = np.random.RandomState(42)
 
 dmp = DMP(n_dims=len(start_y), execution_time=execution_time,
-          n_weights_per_dim=10)
+          n_weights_per_dim=10, dt=0.002)
 dmp.configure(start_y=start_y, goal_y=goal_y)
 
 ax = ppu.make_3d_axis(1)
@@ -47,7 +47,7 @@ coupling_term = CouplingTermObstacleStatic.from_params(
     center = obstacle_center, 
     axis = radii, 
     coeffs = np.ones(3), 
-    A = 0.4
+    A = 1.0
 )
 
 for _ in range(5):
