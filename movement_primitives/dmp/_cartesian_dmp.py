@@ -271,12 +271,12 @@ class CartesianDMP(DMPBase):
         self.forcing_term_pos.weights_ = weights_pos
         self.forcing_term_rot.weights_ = weights_rot
 
-    def configure(self, start_y, goal_y):
-        demo_scale_pos = self.demo_goal[:3]-self.demo_start[:3]
-        exec_scale_pos = goal_y[:3]-start_y[:3]
-        demo_scale_quat = self.demo_goal[3:]-self.demo_start[3:]
-        exec_scale_quat = goal_y[3:]-start_y[3:]
+    def configure(self, start_y=None, goal_y=None):
         if self.goal_scale:
+            demo_scale_pos = self.demo_goal[:3]-self.demo_start[:3]
+            exec_scale_pos = goal_y[:3]-start_y[:3]
+            demo_scale_quat = self.demo_goal[3:]-self.demo_start[3:]
+            exec_scale_quat = goal_y[3:]-start_y[3:]
             self.forcing_term_pos.scaling = ((exec_scale_pos)/(demo_scale_pos))[:, np.newaxis]
             # Do not scale directions where start and goal are very close
             self.forcing_term_pos.scaling[np.union1d(np.where(np.abs(demo_scale_pos)<0.011)[0], np.where(np.abs(exec_scale_pos)<0.011)[0])] = 1
